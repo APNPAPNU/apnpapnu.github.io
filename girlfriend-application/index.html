@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jon's Girlfriend Application</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 45%, #4a1d5c 100%);
+    color: #ffeef5; min-height: 100vh; padding: 24px 16px 64px;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 28px; }
+  .heart { font-size: 44px; display: block; margin-bottom: 8px; }
+  h1 { font-size: 30px; font-weight: 800; color: #ffb3d1; letter-spacing: -.5px; }
+  .sub { margin-top: 8px; font-size: 14px; color: #e6c9e8; line-height: 1.5; }
+  form {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,179,209,.25);
+    border-radius: 18px; padding: 28px 22px; backdrop-filter: blur(6px);
+  }
+  .q { margin-bottom: 22px; }
+  label.q-title { display: block; font-weight: 700; font-size: 15px; margin-bottom: 10px; color: #ffd9e8; }
+  .hint { display: block; font-weight: 400; font-size: 12.5px; color: #c9a8d4; margin-top: 2px; }
+  input[type=text], input[type=tel], input[type=file] {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,179,209,.35);
+    background: rgba(0,0,0,.25); color: #fff; font-size: 15px;
+  }
+  input::placeholder { color: #9d7fae; }
+  input[type=file] { padding: 9px; color: #d9bfe6; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts label {
+    padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,179,209,.4);
+    font-size: 14px; cursor: pointer; background: rgba(0,0,0,.2); user-select: none;
+  }
+  .opts input { display: none; }
+  .opts input:checked + span { font-weight: 700; }
+  .opts label:has(input:checked) { background: #ff6fa5; border-color: #ff6fa5; color: #fff; }
+  button {
+    width: 100%; padding: 15px; border: none; border-radius: 12px;
+    background: linear-gradient(90deg,#ff6fa5,#ff9a76); color: #fff; font-size: 17px;
+    font-weight: 800; cursor: pointer; margin-top: 6px; letter-spacing: .3px;
+  }
+  button:hover { filter: brightness(1.08); }
+  footer { text-align: center; margin-top: 20px; font-size: 12px; color: #b590c4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="heart">💘</span>
+    <h1>Jon's Girlfriend Application</h1>
+    <p class="sub">Official intake form. Applications reviewed personally by Jon.<br>Honesty strongly encouraged. Some answers are graded.</p>
+  </header>
+  <form action="https://formsubmit.co/jcpgraphicdesign@gmail.com" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="💘 New girlfriend application">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="text" name="_honey" style="display:none">
+
+    <div class="q">
+      <label class="q-title" for="name">Name</label>
+      <input type="text" id="name" name="Name" placeholder="First and last" required>
+    </div>
+    <div class="q">
+      <label class="q-title" for="phone">Phone number</label>
+      <input type="tel" id="phone" name="Phone" placeholder="(555) 555-5555" required>
+    </div>
+    <div class="q">
+      <label class="q-title" for="social">TikTok and/or Instagram username</label>
+      <input type="text" id="social" name="TikTok or Instagram" placeholder="@yourhandle">
+    </div>
+    <div class="q">
+      <label class="q-title" for="height">Height</label>
+      <input type="text" id="height" name="Height" placeholder="5'6&quot;">
+    </div>
+    <div class="q">
+      <label class="q-title" for="city">Current city</label>
+      <input type="text" id="city" name="Current city" placeholder="City, State">
+    </div>
+    <div class="q">
+      <label class="q-title" for="selfie">Selfie <span class="hint">(required. yes, this is graded too)</span></label>
+      <input type="file" id="selfie" name="Selfie" accept="image/*" required>
+    </div>
+    <div class="q">
+      <label class="q-title">Can you cook?</label>
+      <div class="opts">
+        <label><input type="radio" name="Can you cook" value="Yes" required><span>Yes 👩‍🍳</span></label>
+        <label><input type="radio" name="Can you cook" value="No"><span>No</span></label>
+        <label><input type="radio" name="Can you cook" value="Takeout counts"><span>Takeout counts</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-title">Are you toxic? <span class="hint">(answer honestly, he'll find out)</span></label>
+      <div class="opts">
+        <label><input type="radio" name="Are you toxic" value="Yes" required><span>Yes</span></label>
+        <label><input type="radio" name="Are you toxic" value="No"><span>No</span></label>
+        <label><input type="radio" name="Are you toxic" value="A little"><span>A little</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-title">Are you flexible?</label>
+      <div class="opts">
+        <label><input type="radio" name="Are you flexible" value="Yes" required><span>Yes</span></label>
+        <label><input type="radio" name="Are you flexible" value="No"><span>No</span></label>
+        <label><input type="radio" name="Are you flexible" value="Yoga-level"><span>Yoga-level 🧘</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-title">Do you work?</label>
+      <div class="opts">
+        <label><input type="radio" name="Do you work" value="Yes" required><span>Yes</span></label>
+        <label><input type="radio" name="Do you work" value="No"><span>No</span></label>
+        <label><input type="radio" name="Do you work" value="It's complicated"><span>It's complicated</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-title">Do you like cuddles?</label>
+      <div class="opts">
+        <label><input type="radio" name="Do you like cuddles" value="Yes" required><span>Yes 🥰</span></label>
+        <label><input type="radio" name="Do you like cuddles" value="No"><span>No</span></label>
+        <label><input type="radio" name="Do you like cuddles" value="Only sometimes"><span>Only sometimes</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-title">Will you let me nerd out about Game of Thrones?</label>
+      <div class="opts">
+        <label><input type="radio" name="Game of Thrones nerd-out" value="Yes" required><span>Yes, go off</span></label>
+        <label><input type="radio" name="Game of Thrones nerd-out" value="No"><span>No</span></label>
+        <label><input type="radio" name="Game of Thrones nerd-out" value="I'll watch it with you"><span>I'll watch it with you</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-title">Pick one. Jon is:</label>
+      <div class="opts">
+        <label><input type="radio" name="Jon is" value="Hot" required><span>Hot 🔥</span></label>
+        <label><input type="radio" name="Jon is" value="Handsome"><span>Handsome</span></label>
+        <label><input type="radio" name="Jon is" value="Sexy"><span>Sexy</span></label>
+        <label><input type="radio" name="Jon is" value="Cute"><span>Cute</span></label>
+        <label><input type="radio" name="Jon is" value="None of the above"><span>None of the above</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-title">Will you go on hikes?</label>
+      <div class="opts">
+        <label><input type="radio" name="Will you go on hikes" value="Yes" required><span>Yes 🥾</span></label>
+        <label><input type="radio" name="Will you go on hikes" value="No"><span>No</span></label>
+        <label><input type="radio" name="Will you go on hikes" value="Easy trails only"><span>Easy trails only</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-title" for="religion">Religion</label>
+      <input type="text" id="religion" name="Religion" placeholder="Optional">
+    </div>
+    <div class="q">
+      <label class="q-title">Are you married?</label>
+      <div class="opts">
+        <label><input type="radio" name="Are you married" value="No" required><span>No</span></label>
+        <label><input type="radio" name="Are you married" value="Yes"><span>Yes</span></label>
+        <label><input type="radio" name="Are you married" value="Legally? It's complicated"><span>It's complicated</span></label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label class="q-title">Do you find this form funny, cringe, or smart?</label>
+      <div class="opts">
+        <label><input type="radio" name="This form is" value="Funny" required><span>Funny 😂</span></label>
+        <label><input type="radio" name="This form is" value="Cringe"><span>Cringe</span></label>
+        <label><input type="radio" name="This form is" value="Smart"><span>Smart</span></label>
+        <label><input type="radio" name="This form is" value="All three"><span>All three</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <label class="q-title">Do you like dark humor?</label>
+      <div class="opts">
+        <label><input type="radio" name="Do you like dark humor" value="Yes" required><span>Yes 🖤</span></label>
+        <label><input type="radio" name="Do you like dark humor" value="No"><span>No</span></label>
+        <label><input type="radio" name="Do you like dark humor" value="Only the good kind"><span>Only the good kind</span></label>
+      </div>
+    </div>
+
+    <input type="hidden" name="_autoresponse" value="Application received 💘 Jon will review it personally. He reads every one. Seriously.">
+    <button type="submit">Submit Application 💘</button>
+  </form>
+  <footer>Applications are confidential. Rejections are gentle. Hotness section is not negotiable.</footer>
+</div>
+</body>
+
+</html>html>
